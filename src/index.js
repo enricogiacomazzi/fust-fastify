@@ -3,6 +3,7 @@ import {setTimeout} from 'node:timers/promises';
 import fastifyAutoload from "@fastify/autoload";
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
+import fastifyMongodb from "@fastify/mongodb";
 
 
 const app = fastify({
@@ -11,6 +12,9 @@ const app = fastify({
 
 
 app.decorate('users', []);
+app.register(fastifyMongodb, {
+    url: 'mongodb://localhost:27017/todos'
+});
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
